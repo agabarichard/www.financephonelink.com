@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Vendor Analytics - Finance Link</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet"><link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"><link rel="stylesheet" href="../../styles.css">
+</head>
+<body>
+<header class="topbar shadow-sm"><div class="container-fluid px-4 py-3 d-flex justify-content-between align-items-center"><div class="d-flex align-items-center gap-2"><span class="logo-mark"><i class="fa-solid fa-mobile-screen-button"></i></span><div><h1 class="h5 mb-0 text-white">Finance Link Mobile</h1><small class="text-white-50">Vendor Dashboard</small></div></div><div class="text-end text-white"><strong id="activeUser"></strong><span id="activeRole" class="badge bg-light text-dark ms-2"></span><button class="btn btn-sm btn-outline-light ms-2 js-logout">Logout</button></div></div></header>
+<main class="container-fluid py-4 px-3 px-md-4"><div id="alertArea"></div><div class="layout-shell"><aside class="card app-card sidebar-card"><div class="card-body"><h3 class="h6 text-theme-green">Vendor Screens</h3><div class="list-group"><a href="home.html" class="list-group-item list-group-item-action">Vendor Home</a><a href="upload.html" class="list-group-item list-group-item-action">Upload Devices</a><a href="orders.html" class="list-group-item list-group-item-action">Orders & Sales</a><a href="delivery.html" class="list-group-item list-group-item-action">Verify Delivery</a><a href="customer-details.html" class="list-group-item list-group-item-action">Customer Details</a><a href="location-tracking.html" class="list-group-item list-group-item-action">Location Tracking</a><a href="payment-history.html" class="list-group-item list-group-item-action">Payment History</a><a href="analytics.html" class="list-group-item list-group-item-action active">Analytics</a></div></div></aside>
+<section class="card app-card"><div class="card-body"><h2 class="page-title h4">Vendor Monetary Analytics & Customer Trends</h2>
+  <div class="d-flex flex-wrap gap-2 mb-3">
+    <button class="btn btn-sm btn-outline-secondary analytics-range active" data-range="month">This Month</button>
+    <button class="btn btn-sm btn-outline-secondary analytics-range" data-range="quarter">Last 3 Months</button>
+    <button class="btn btn-sm btn-outline-secondary analytics-range" data-range="half">Last 6 Months</button>
+    <button class="btn btn-sm btn-outline-secondary analytics-range" data-range="year">Last 12 Months</button>
+  </div>
+  <div class="row g-3 mb-3">
+    <div class="col-md-6 col-xl-3"><div class="p-3 metric-card kpi-card"><small class="text-muted">Collections</small><div id="kpiCollections" class="metric-value">UGX 78M</div><small id="kpiCollectionsNote" class="text-success">+12% vs last month</small></div></div>
+    <div class="col-md-6 col-xl-3"><div class="p-3 metric-card kpi-card"><small class="text-muted">Average Installment</small><div id="kpiInstallment" class="metric-value">UGX 44,700</div><small id="kpiInstallmentNote" class="text-muted">Across active plans</small></div></div>
+    <div class="col-md-6 col-xl-3"><div class="p-3 metric-card kpi-card"><small class="text-muted">On-time Repayment</small><div id="kpiOnTime" class="metric-value">86%</div><small id="kpiOnTimeNote" class="text-success">Healthy repayment behavior</small></div></div>
+    <div class="col-md-6 col-xl-3"><div class="p-3 metric-card kpi-card"><small class="text-muted">Default-prone Accounts</small><div id="kpiDefault" class="metric-value">14%</div><small id="kpiDefaultNote" class="text-danger">Requires follow-up</small></div></div>
+  </div>
+
+  <div class="row g-3">
+    <div class="col-xl-6"><div class="chart-card p-3 h-100"><h3 class="h6 text-theme-green">Payment Mode Preference</h3><p class="small text-muted mb-2">Shows which installment mode most customers prefer.</p><div class="chart-wrap"><canvas id="paymentModeChart"></canvas></div></div></div>
+    <div class="col-xl-6"><div class="chart-card p-3 h-100"><h3 class="h6 text-theme-green">Brand Preference by Customers</h3><p class="small text-muted mb-2">Most selected phone brands in financed orders.</p><div class="chart-wrap"><canvas id="brandPreferenceChart"></canvas></div></div></div>
+    <div class="col-xl-8"><div class="chart-card p-3 h-100"><h3 class="h6 text-theme-green">Monthly Collections Trend (UGX)</h3><p class="small text-muted mb-2">Tracks revenue collection performance over time.</p><div class="chart-wrap"><canvas id="monthlyCollectionsChart"></canvas></div></div></div>
+    <div class="col-xl-4"><div class="chart-card p-3 h-100"><h3 class="h6 text-theme-green">Repayment Status Mix</h3><p class="small text-muted mb-2">Current portfolio health.</p><div class="chart-wrap"><canvas id="repaymentStatusChart"></canvas></div></div></div>
+  </div>
+
+  <div class="row g-3 mt-1">
+    <div class="col-xl-6"><div class="chart-card p-3 h-100"><h3 class="h6 text-theme-green">Supplier Performance</h3><div class="chart-wrap"><canvas id="supplierPerformanceChart"></canvas></div></div></div>
+    <div class="col-xl-6"><div class="screen-card p-3 h-100"><h3 class="h6 text-theme-green">Insights Summary</h3><ul id="insightList" class="mb-0 small"><li>Weekly payment mode is most preferred by customers.</li><li>Samsung and Tecno remain top financed brands.</li><li>Collections improved in the last 3 months.</li><li>Accounts overdue beyond 7 days should be prioritized for recovery.</li></ul></div></div>
+  </div>
+</div></section></div></main>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+<script src="../../assets/js/common.js"></script>
+<script src="../../assets/js/vendor-analytics.js"></script>
+<script>requireAuth('vendor');</script>
+</body>
+</html>

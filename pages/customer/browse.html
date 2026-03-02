@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Browse Phones - Finance Link</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <link rel="stylesheet" href="../../styles.css">
+</head>
+<body>
+<header class="topbar shadow-sm">
+  <div class="container-fluid px-4 py-3 d-flex justify-content-between align-items-center">
+    <div class="d-flex align-items-center gap-2"><span class="logo-mark"><i class="fa-solid fa-mobile-screen-button"></i></span><div><h1 class="h5 mb-0 text-white">Finance Link Mobile</h1><small class="text-white-50">Customer Portal</small></div></div>
+    <div class="text-end text-white"><strong id="activeUser"></strong><span id="activeRole" class="badge bg-light text-dark ms-2"></span><button class="btn btn-sm btn-outline-light ms-2 js-logout">Logout</button></div>
+  </div>
+</header>
+
+<main class="container-fluid py-4 px-3 px-md-4">
+  <div id="alertArea"></div>
+  <div class="layout-shell">
+    <aside class="card app-card sidebar-card"><div class="card-body">
+      <h3 class="h6 text-theme-green">Customer Pages</h3>
+      <div class="list-group">
+        <a href="home.html" class="list-group-item list-group-item-action">Home Dashboard</a>
+        <a href="browse.html" class="list-group-item list-group-item-action active">Browse Phones</a>
+        <a href="apply.html" class="list-group-item list-group-item-action">Apply Financing</a>
+        <a href="pay-now.html" class="list-group-item list-group-item-action">Pay Now Process</a>
+        <a href="schedule.html" class="list-group-item list-group-item-action">Payment Schedule</a>
+        <a href="history.html" class="list-group-item list-group-item-action">Payment History</a>
+        <a href="support.html" class="list-group-item list-group-item-action">Support Desk</a>
+      </div>
+    </div></aside>
+
+    <section class="card app-card"><div class="card-body">
+      <div class="hero-strip mb-3">
+        <h2 class="page-title h4 mb-1">Browse & Compare Phones</h2>
+        <p class="mb-0 text-muted small">See phone image, specifications, suppliers, deposits, weekly installment, and compare offers before applying.</p>
+      </div>
+
+      <div class="row g-3" id="browsePhoneGrid"></div>
+
+      <hr class="my-4">
+      <h3 class="h6 text-theme-green">Supplier Price Comparison Table</h3>
+      <div class="table-responsive">
+        <table class="table table-sm align-middle">
+          <thead><tr><th>Model</th><th>Supplier</th><th>Deposit</th><th>Weekly</th><th>Duration</th></tr></thead>
+          <tbody id="compareTableBody"></tbody>
+        </table>
+      </div>
+    </div></section>
+  </div>
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="../../assets/js/common.js"></script>
+<script src="../../assets/js/customer.js"></script>
+<script>requireAuth('customer');</script>
+</body>
+</html>

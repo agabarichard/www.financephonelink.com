@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Finance Link Mobile - Login</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" integrity="sha512-SnH5WK+bZxgPHs44uWix+LLJAJ9/2PkPKZ5QiAj6Ta86w+fsb2TkR4j8lJQ1Xh6mL4lW9g2f8xM8wq0wYx04UQ==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div id="app" class="min-vh-100 d-flex flex-column">
+    <header class="topbar shadow-sm">
+      <div class="container-fluid px-4 py-3 d-flex justify-content-between align-items-center">
+        <div class="d-flex align-items-center gap-2">
+          <span class="logo-mark"><i class="fa-solid fa-mobile-screen-button"></i></span>
+          <div>
+            <h1 class="h5 mb-0 text-white fw-semibold">Finance Link Mobile</h1>
+            <small class="text-white-50">Asset Financing Prototype</small>
+          </div>
+        </div>
+        <div class="text-end">
+          <small class="text-white-50 d-block">Prototype mode</small>
+          <strong class="text-white">No database</strong>
+        </div>
+      </div>
+    </header>
+
+    <main class="container-fluid flex-grow-1 py-4 px-3 px-md-4">
+      <div id="alertArea"></div>
+      <section class="view active-view">
+        <div class="row justify-content-center">
+          <div class="col-xl-10">
+            <div class="row g-4 align-items-stretch">
+              <div class="col-lg-6">
+                <div class="card app-card h-100 shadow-sm">
+                  <div class="card-body p-4 p-md-5">
+                    <h2 class="h4 mb-1 text-theme-green">Prototype Login</h2>
+                    <p class="text-muted mb-4">Login and open role-based pages exactly mapped to your documentation.</p>
+                    <form id="loginForm" novalidate>
+                      <div class="mb-3">
+                        <label for="identifier" class="form-label">Username / Email</label>
+                        <input id="identifier" type="text" class="form-control" placeholder="Enter username or email" required>
+                        <div class="invalid-feedback">Please enter a username or email.</div>
+                      </div>
+                      <div class="mb-3">
+                        <label for="password" class="form-label">Password</label>
+                        <div class="input-group">
+                          <input id="password" type="password" class="form-control" placeholder="Enter password" required minlength="8">
+                          <button id="togglePassword" type="button" class="btn btn-outline-secondary"><i class="fa-regular fa-eye"></i></button>
+                          <div class="invalid-feedback">Password must be at least 8 characters.</div>
+                        </div>
+                      </div>
+                      <button type="submit" class="btn btn-theme-orange w-100 fw-semibold">Login & Open Role Pages</button>
+                    </form>
+                  </div>
+                </div>
+              </div>
+              <div class="col-lg-6">
+                <div class="card app-card h-100 shadow-sm">
+                  <div class="card-body p-4 p-md-5">
+                    <h3 class="h5 text-theme-green">Demo Credentials</h3>
+                    <ul class="small ps-3">
+                      <li><strong>Customer:</strong> <code>user1</code></li>
+                      <li><strong>Vendor:</strong> <code>test1@gmail.com</code></li>
+                      <li><strong>Admin:</strong> <code>admin1</code></li>
+                      <li><strong>Financier:</strong> <code>financier1</code></li>
+                      <li><strong>Password (all):</strong> <code>password123</code></li>
+                    </ul>
+                    <hr>
+                    <h4 class="h6 text-theme-green mb-2">Pages Created</h4>
+                    <p class="mb-0 text-muted small">Customer (6), Vendor (4), Financier (4), Admin (4), plus login page and role routing with validation.</p>
+                    <div class="mt-3 d-grid gap-2">
+                      <a href="pages/customer/register-login.html" class="btn btn-sm btn-outline-secondary">Open Customer Register/Login Screen</a>
+                      <a href="pages/customer/home.html" class="btn btn-sm btn-outline-secondary">Open Customer Pages (requires customer login)</a>
+                      <a href="pages/vendor/home.html" class="btn btn-sm btn-outline-secondary">Open Vendor Pages (requires vendor login)</a>
+                      <a href="pages/financier/applications.html" class="btn btn-sm btn-outline-secondary">Open Financier Pages (requires financier login)</a>
+                      <a href="pages/admin/monitoring.html" class="btn btn-sm btn-outline-secondary">Open Admin Pages (requires admin login)</a>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="assets/js/common.js"></script>
+</body>
+</html>
